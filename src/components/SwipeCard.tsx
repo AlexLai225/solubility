@@ -32,7 +32,6 @@ export function SwipeCard({
   const isZh = language === 'zh';
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (isAnswered) return;
     // Ignore drags starting directly on interactive buttons so taps remain crisp
     if ((e.target as HTMLElement).closest('button')) return;
 
@@ -46,7 +45,7 @@ export function SwipeCard({
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDragging || !pointerStartRef.current || isAnswered) return;
+    if (!isDragging || !pointerStartRef.current) return;
     if (e.pointerId !== pointerStartRef.current.pointerId) return;
     const dx = e.clientX - pointerStartRef.current.x;
     setDragX(Math.max(-180, Math.min(180, dx)));
@@ -61,10 +60,14 @@ export function SwipeCard({
     setIsDragging(false);
     setDragX(0);
 
-    if (dx <= -SWIPE_THRESHOLD_PX) {
-      onChoose('left');
-    } else if (dx >= SWIPE_THRESHOLD_PX) {
-      onChoose('right');
+    if (Math.abs(dx) >= SWIPE_THRESHOLD_PX) {
+      if (isAnswered) {
+        onNext();
+      } else if (dx <= -SWIPE_THRESHOLD_PX) {
+        onChoose('left');
+      } else {
+        onChoose('right');
+      }
     }
   };
 
@@ -114,9 +117,9 @@ export function SwipeCard({
             : 'transform 220ms cubic-bezier(0.16, 1, 0.3, 1)',
           touchAction: 'none',
         }}
-        className={`relative w-full bg-[#fcfbf7] rounded-[28px] shadow-[0_18px_40px_rgba(10,50,86,0.28)] px-4 sm:px-5 pt-4 pb-5 select-none animate-card-enter ${
-          !isAnswered ? 'cursor-grab active:cursor-grabbing' : ''
-        } ${lastAnswer && !lastAnswer.correct ? 'animate-card-shake' : ''}`}
+        className={`relative w-full bg-[#fcfbf7] rounded-[28px] shadow-[0_18px_40px_rgba(10,50,86,0.28)] px-4 sm:px-5 pt-4 pb-5 select-none animate-card-enter cursor-grab active:cursor-grabbing ${
+          lastAnswer && !lastAnswer.correct ? 'animate-card-shake' : ''
+        }`}
       >
         {/* Live Drag Preview Badges */}
         {dragIntent === 'left' && !isAnswered && (
@@ -133,6 +136,22 @@ export function SwipeCard({
             className="absolute top-14 right-5 z-20 pointer-events-none border-4 border-[#e11d48] bg-rose-50/95 text-[#be123c] font-display font-black text-base px-3 py-1 rounded-xl rotate-12 shadow-md"
           >
             {insolubleLabel} →
+          </div>
+        )}
+        {dragIntent === 'left' && isAnswered && (
+          <div
+            style={{ opacity: Math.max(0.35, dragStrength) }}
+            className="absolute top-14 left-5 z-20 pointer-events-none border-4 border-[#1d222b] bg-slate-900/95 text-white font-display font-black text-base px-3 py-1 rounded-xl -rotate-12 shadow-md"
+          >
+            ← {isFinalStep ? (isZh ? '查看成績' : 'Results') : isZh ? '下一題' : 'Next'}
+          </div>
+        )}
+        {dragIntent === 'right' && isAnswered && (
+          <div
+            style={{ opacity: Math.max(0.35, dragStrength) }}
+            className="absolute top-14 right-5 z-20 pointer-events-none border-4 border-[#1d222b] bg-slate-900/95 text-white font-display font-black text-base px-3 py-1 rounded-xl rotate-12 shadow-md"
+          >
+            {isFinalStep ? (isZh ? '查看成績' : 'Results') : isZh ? '下一題' : 'Next'} →
           </div>
         )}
 
@@ -270,8 +289,8 @@ export function SwipeCard({
             ? '← 向左滑：可溶 · 向右滑：不溶 →'
             : '← Swipe left: Soluble · Swipe right: Insoluble →'
           : isZh
-          ? '點擊按鈕或按空白鍵繼續'
-          : 'Tap button or press Space to continue'}
+          ? '← 向左或右滑動下一題 · 點擊按鈕或按空白鍵繼續'
+          : '← Swipe left or right for next · Tap button or press Space'}
       </p>
     </div>
   );

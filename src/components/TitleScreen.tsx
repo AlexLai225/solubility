@@ -61,14 +61,21 @@ export function TitleScreen({
   ];
 
   return (
-    <main className="min-h-screen w-full flex flex-col items-center justify-center px-4 py-6 relative">
-      {/* Top-right sound button */}
-      <div className="fixed top-3 right-3 z-20">
+    <main className="min-h-screen w-full flex flex-col items-center justify-center px-4 pt-16 pb-6 relative">
+      {/* Top header corners */}
+      <div className="fixed top-3 left-3 right-3 z-20 flex items-center justify-between gap-2 pointer-events-none">
+        <a
+          href="https://alexlai225.github.io/chemistryalexlai/"
+          className="pointer-events-auto min-h-[44px] px-3.5 rounded-xl bg-white/95 hover:bg-white text-[#1e2430] font-display font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-md transition-colors whitespace-nowrap shrink-0"
+        >
+          <span>{isZh ? '← 返回主頁' : '← Back to Home'}</span>
+        </a>
+
         <button
           type="button"
           onClick={onToggleMute}
           aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
-          className="min-h-[44px] min-w-[44px] rounded-xl bg-[#1d222b]/85 hover:bg-[#1d222b] text-white flex items-center justify-center shadow-md cursor-pointer transition-colors"
+          className="pointer-events-auto min-h-[44px] min-w-[44px] rounded-xl bg-[#1d222b]/85 hover:bg-[#1d222b] text-white flex items-center justify-center shadow-md cursor-pointer transition-colors shrink-0"
         >
           {muted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
         </button>

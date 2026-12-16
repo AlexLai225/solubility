@@ -50,8 +50,45 @@ export function GameHud({
   const activeSlot = mode === 'endless' ? currentIndex % 10 : currentIndex;
 
   return (
-    <header className="w-full max-w-md mx-auto px-3 pt-2.5 sm:pt-4 select-none">
-      <div className="relative bg-[#1d222b] text-white rounded-2xl px-3.5 pt-3 pb-2.5 shadow-[0_10px_25px_rgba(12,42,74,0.32)] border border-white/10">
+    <header className="w-full max-w-5xl mx-auto px-3 pt-2.5 sm:pt-3.5 select-none">
+      {/* Top header row: Back to Home on top-left, Mute & Pause on top-right */}
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <a
+          href="https://alexlai225.github.io/chemistryalexlai/"
+          className="min-h-[44px] px-3.5 rounded-xl bg-white/95 hover:bg-white text-[#1e2430] font-display font-bold text-xs sm:text-sm flex items-center shadow-sm transition-colors whitespace-nowrap shrink-0"
+        >
+          <span>{isZh ? '← 返回主頁' : '← Back to Home'}</span>
+        </a>
+
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenTable}
+            className="min-h-[44px] px-3 py-1.5 rounded-xl bg-white/95 hover:bg-white text-[#1e2430] text-xs font-bold shadow-sm flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <BookOpen className="w-4 h-4 text-[#0284c7]" />
+            <span>{isZh ? '溶解度表' : 'Solubility Table'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={onToggleMute}
+            aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
+            className="min-h-[44px] min-w-[44px] rounded-xl bg-[#1d222b]/85 hover:bg-[#1d222b] text-white flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+          >
+            {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+          </button>
+          <button
+            type="button"
+            onClick={onPause}
+            aria-label="Pause game"
+            className="min-h-[44px] min-w-[44px] rounded-xl bg-[#1d222b]/85 hover:bg-[#1d222b] text-white flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+          >
+            <Pause className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      <div className="relative max-w-md mx-auto bg-[#1d222b] text-white rounded-2xl px-3.5 pt-3 pb-2.5 shadow-[0_10px_25px_rgba(12,42,74,0.32)] border border-white/10">
         {/* Top-left accent tag inspired by reference */}
         <div className="absolute -top-2.5 left-3.5 bg-[#ef4444] text-white text-[11px] font-extrabold tracking-wide px-2.5 py-0.5 rounded-full shadow-sm">
           {badgeText}
@@ -153,37 +190,6 @@ export function GameHud({
               />
             );
           })}
-        </div>
-      </div>
-
-      {/* Compact secondary action bar tucked neatly below HUD */}
-      <div className="flex items-center justify-between mt-2 px-1">
-        <button
-          type="button"
-          onClick={onOpenTable}
-          className="min-h-[44px] px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-[#1e2430] text-xs font-bold shadow-sm flex items-center gap-1.5 transition-colors cursor-pointer"
-        >
-          <BookOpen className="w-4 h-4 text-[#0284c7]" />
-          <span>{isZh ? '溶解度表' : 'Solubility Table'}</span>
-        </button>
-
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={onToggleMute}
-            aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
-            className="min-h-[44px] min-w-[44px] rounded-xl bg-[#1d222b]/85 hover:bg-[#1d222b] text-white flex items-center justify-center shadow-sm transition-colors cursor-pointer"
-          >
-            {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-          </button>
-          <button
-            type="button"
-            onClick={onPause}
-            aria-label="Pause game"
-            className="min-h-[44px] min-w-[44px] rounded-xl bg-[#1d222b]/85 hover:bg-[#1d222b] text-white flex items-center justify-center shadow-sm transition-colors cursor-pointer"
-          >
-            <Pause className="w-4 h-4" />
-          </button>
         </div>
       </div>
     </header>
