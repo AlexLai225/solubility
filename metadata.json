@@ -1,0 +1,8 @@
+{
+  "name": "Salt Swipe — HKDSE Solubility",
+  "description": "Mobile-first HKDSE Chemistry swiping game to master salt solubility rules with instant feedback and animated test tube reactions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
